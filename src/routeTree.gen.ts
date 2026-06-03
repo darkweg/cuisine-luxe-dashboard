@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as AppRecipesRouteImport } from './routes/_app.recipes'
 import { Route as AppOrdersRouteImport } from './routes/_app.orders'
 import { Route as AppMenuRouteImport } from './routes/_app.menu'
 import { Route as AppInventoryRouteImport } from './routes/_app.inventory'
@@ -29,6 +30,11 @@ const AppRoute = AppRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRecipesRoute = AppRecipesRouteImport.update({
+  id: '/recipes',
+  path: '/recipes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppOrdersRoute = AppOrdersRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/inventory': typeof AppInventoryRoute
   '/menu': typeof AppMenuRoute
   '/orders': typeof AppOrdersRoute
+  '/recipes': typeof AppRecipesRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/inventory': typeof AppInventoryRoute
   '/menu': typeof AppMenuRoute
   '/orders': typeof AppOrdersRoute
+  '/recipes': typeof AppRecipesRoute
   '/': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -76,13 +84,28 @@ export interface FileRoutesById {
   '/_app/inventory': typeof AppInventoryRoute
   '/_app/menu': typeof AppMenuRoute
   '/_app/orders': typeof AppOrdersRoute
+  '/_app/recipes': typeof AppRecipesRoute
   '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/employees' | '/inventory' | '/menu' | '/orders'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/employees'
+    | '/inventory'
+    | '/menu'
+    | '/orders'
+    | '/recipes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/employees' | '/inventory' | '/menu' | '/orders' | '/'
+  to:
+    | '/login'
+    | '/employees'
+    | '/inventory'
+    | '/menu'
+    | '/orders'
+    | '/recipes'
+    | '/'
   id:
     | '__root__'
     | '/_app'
@@ -91,6 +114,7 @@ export interface FileRouteTypes {
     | '/_app/inventory'
     | '/_app/menu'
     | '/_app/orders'
+    | '/_app/recipes'
     | '/_app/'
   fileRoutesById: FileRoutesById
 }
@@ -120,6 +144,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/recipes': {
+      id: '/_app/recipes'
+      path: '/recipes'
+      fullPath: '/recipes'
+      preLoaderRoute: typeof AppRecipesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/orders': {
@@ -158,6 +189,7 @@ interface AppRouteChildren {
   AppInventoryRoute: typeof AppInventoryRoute
   AppMenuRoute: typeof AppMenuRoute
   AppOrdersRoute: typeof AppOrdersRoute
+  AppRecipesRoute: typeof AppRecipesRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
@@ -166,6 +198,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppInventoryRoute: AppInventoryRoute,
   AppMenuRoute: AppMenuRoute,
   AppOrdersRoute: AppOrdersRoute,
+  AppRecipesRoute: AppRecipesRoute,
   AppIndexRoute: AppIndexRoute,
 }
 
