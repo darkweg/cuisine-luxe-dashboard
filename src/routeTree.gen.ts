@@ -15,6 +15,7 @@ import { Route as AppIndexRouteImport } from './routes/_app.index'
 import { Route as AppOrdersRouteImport } from './routes/_app.orders'
 import { Route as AppMenuRouteImport } from './routes/_app.menu'
 import { Route as AppInventoryRouteImport } from './routes/_app.inventory'
+import { Route as AppEmployeesRouteImport } from './routes/_app.employees'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -45,16 +46,23 @@ const AppInventoryRoute = AppInventoryRouteImport.update({
   path: '/inventory',
   getParentRoute: () => AppRoute,
 } as any)
+const AppEmployeesRoute = AppEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
+  '/employees': typeof AppEmployeesRoute
   '/inventory': typeof AppInventoryRoute
   '/menu': typeof AppMenuRoute
   '/orders': typeof AppOrdersRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/employees': typeof AppEmployeesRoute
   '/inventory': typeof AppInventoryRoute
   '/menu': typeof AppMenuRoute
   '/orders': typeof AppOrdersRoute
@@ -64,6 +72,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/_app/employees': typeof AppEmployeesRoute
   '/_app/inventory': typeof AppInventoryRoute
   '/_app/menu': typeof AppMenuRoute
   '/_app/orders': typeof AppOrdersRoute
@@ -71,13 +80,14 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/inventory' | '/menu' | '/orders'
+  fullPaths: '/' | '/login' | '/employees' | '/inventory' | '/menu' | '/orders'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/inventory' | '/menu' | '/orders' | '/'
+  to: '/login' | '/employees' | '/inventory' | '/menu' | '/orders' | '/'
   id:
     | '__root__'
     | '/_app'
     | '/login'
+    | '/_app/employees'
     | '/_app/inventory'
     | '/_app/menu'
     | '/_app/orders'
@@ -133,10 +143,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppInventoryRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/employees': {
+      id: '/_app/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof AppEmployeesRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppEmployeesRoute: typeof AppEmployeesRoute
   AppInventoryRoute: typeof AppInventoryRoute
   AppMenuRoute: typeof AppMenuRoute
   AppOrdersRoute: typeof AppOrdersRoute
@@ -144,6 +162,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppEmployeesRoute: AppEmployeesRoute,
   AppInventoryRoute: AppInventoryRoute,
   AppMenuRoute: AppMenuRoute,
   AppOrdersRoute: AppOrdersRoute,
