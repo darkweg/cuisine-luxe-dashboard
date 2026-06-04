@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Plus, Minus, ShoppingBag, Car, Clock, Check, X } from "lucide-react";
 import { PublicLayout } from "@/components/public-layout";
 
