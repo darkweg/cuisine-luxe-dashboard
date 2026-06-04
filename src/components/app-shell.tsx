@@ -56,6 +56,7 @@ export function AppShell() {
               <MenuIcon size={18} />
             </button>
             <Link to="/dashboard" className="opacity-80 hover:opacity-100 hidden md:inline">House</Link>
+            <Link to="/" className="opacity-80 hover:opacity-100 hidden md:inline">Homepage</Link>
             <Link to="/menu" className="opacity-80 hover:opacity-100 hidden md:inline">Menu</Link>
             <Link to="/orders" className="opacity-80 hover:opacity-100 hidden md:inline">Orders</Link>
           </nav>
