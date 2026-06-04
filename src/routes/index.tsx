@@ -146,7 +146,8 @@ function SiteHeader() {
           >
             {open ? <X size={18} /> : <MenuIcon size={18} />}
           </button>
-          <a href="#menu" className="hidden md:inline hover:text-primary">Menu</a>
+          <Link to="/carte" className="hidden md:inline hover:text-primary">Menu</Link>
+          <Link to="/events" className="hidden md:inline hover:text-primary">Events</Link>
           <a href="#story" className="hidden md:inline hover:text-primary">About</a>
           <a href="#visit" className="hidden md:inline hover:text-primary">Visit</a>
           <a
@@ -173,21 +174,22 @@ function SiteHeader() {
           >
             Sign in
           </Link>
-          <a
-            href="#reserve"
+          <Link
+            to="/reserve"
             className="rounded-full bg-primary text-primary-foreground px-4 md:px-6 py-2.5 text-[11px] uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors"
           >
             Book a Table
-          </a>
+          </Link>
         </div>
       </div>
 
       {open && (
         <div className="md:hidden border-t hairline px-6 py-4 space-y-3 text-sm uppercase tracking-[0.18em]">
-          <a href="#menu" onClick={() => setOpen(false)} className="block">Menu</a>
-          <a href="#story" onClick={() => setOpen(false)} className="block">About</a>
-          <a href="#visit" onClick={() => setOpen(false)} className="block">Visit</a>
-          <Link to="/login" className="block">Sign in</Link>
+          <Link to="/carte" onClick={() => setOpen(false)} className="block">Menu</Link>
+          <Link to="/reserve" onClick={() => setOpen(false)} className="block">Reserve</Link>
+          <Link to="/order" onClick={() => setOpen(false)} className="block">Order Pickup</Link>
+          <Link to="/events" onClick={() => setOpen(false)} className="block">Private Events</Link>
+          <Link to="/login" onClick={() => setOpen(false)} className="block">Sign in</Link>
         </div>
       )}
     </header>
