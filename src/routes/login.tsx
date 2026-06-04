@@ -17,7 +17,7 @@ function LoginPage() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     login({ name: nameFromEmail(email), email, role });
-    navigate({ to: "/" });
+    navigate({ to: "/dashboard" });
   };
 
   return (
