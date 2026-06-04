@@ -204,18 +204,11 @@ function Hero() {
         muted
         loop
         playsInline
+        preload="auto"
         poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80"
         className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source
-          src="https://cdn.coverr.co/videos/coverr-a-chef-preparing-a-dish-2633/1080p.mp4"
-          type="video/mp4"
-        />
-        <source
-          src="https://videos.pexels.com/video-files/3196284/3196284-uhd_2560_1440_25fps.mp4"
-          type="video/mp4"
-        />
-      </video>
+        src="https://videos.pexels.com/video-files/4253014/4253014-uhd_2560_1440_25fps.mp4"
+      />
       <div className="absolute inset-0 bg-gradient-to-b from-primary/30 via-primary/10 to-primary/70" />
       <div className="relative z-10 max-w-[1500px] mx-auto px-6 md:px-12 pt-24 md:pt-32 pb-20">
         <div className="text-primary-foreground/80 editorial-label !text-primary-foreground/70 mb-6">
