@@ -146,7 +146,8 @@ function SiteHeader() {
           >
             {open ? <X size={18} /> : <MenuIcon size={18} />}
           </button>
-          <a href="#menu" className="hidden md:inline hover:text-primary">Menu</a>
+          <Link to="/carte" className="hidden md:inline hover:text-primary">Menu</Link>
+          <Link to="/events" className="hidden md:inline hover:text-primary">Events</Link>
           <a href="#story" className="hidden md:inline hover:text-primary">About</a>
           <a href="#visit" className="hidden md:inline hover:text-primary">Visit</a>
           <a
@@ -173,21 +174,22 @@ function SiteHeader() {
           >
             Sign in
           </Link>
-          <a
-            href="#reserve"
+          <Link
+            to="/reserve"
             className="rounded-full bg-primary text-primary-foreground px-4 md:px-6 py-2.5 text-[11px] uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors"
           >
             Book a Table
-          </a>
+          </Link>
         </div>
       </div>
 
       {open && (
         <div className="md:hidden border-t hairline px-6 py-4 space-y-3 text-sm uppercase tracking-[0.18em]">
-          <a href="#menu" onClick={() => setOpen(false)} className="block">Menu</a>
-          <a href="#story" onClick={() => setOpen(false)} className="block">About</a>
-          <a href="#visit" onClick={() => setOpen(false)} className="block">Visit</a>
-          <Link to="/login" className="block">Sign in</Link>
+          <Link to="/carte" onClick={() => setOpen(false)} className="block">Menu</Link>
+          <Link to="/reserve" onClick={() => setOpen(false)} className="block">Reserve</Link>
+          <Link to="/order" onClick={() => setOpen(false)} className="block">Order Pickup</Link>
+          <Link to="/events" onClick={() => setOpen(false)} className="block">Private Events</Link>
+          <Link to="/login" onClick={() => setOpen(false)} className="block">Sign in</Link>
         </div>
       )}
     </header>
@@ -204,18 +206,11 @@ function Hero() {
         muted
         loop
         playsInline
+        preload="auto"
         poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80"
         className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source
-          src="https://cdn.coverr.co/videos/coverr-a-chef-preparing-a-dish-2633/1080p.mp4"
-          type="video/mp4"
-        />
-        <source
-          src="https://videos.pexels.com/video-files/3196284/3196284-uhd_2560_1440_25fps.mp4"
-          type="video/mp4"
-        />
-      </video>
+        src="https://videos.pexels.com/video-files/4253014/4253014-uhd_2560_1440_25fps.mp4"
+      />
       <div className="absolute inset-0 bg-gradient-to-b from-primary/30 via-primary/10 to-primary/70" />
       <div className="relative z-10 max-w-[1500px] mx-auto px-6 md:px-12 pt-24 md:pt-32 pb-20">
         <div className="text-primary-foreground/80 editorial-label !text-primary-foreground/70 mb-6">
@@ -233,18 +228,18 @@ function Hero() {
           natural wines, and a room that hums until late.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href="#reserve"
+          <Link
+            to="/reserve"
             className="rounded-full bg-cream text-primary px-8 py-4 text-xs uppercase tracking-[0.22em] hover:bg-cream/90 transition-colors"
           >
             Reserve a Table
-          </a>
-          <a
-            href="#menu"
+          </Link>
+          <Link
+            to="/order"
             className="rounded-full border border-cream/60 text-cream px-8 py-4 text-xs uppercase tracking-[0.22em] hover:bg-cream/10 transition-colors"
           >
             Order Online
-          </a>
+          </Link>
         </div>
       </div>
       <div className="absolute bottom-6 right-6 z-10 hidden md:block text-primary-foreground/70 text-[10px] tracking-[0.4em] uppercase">
@@ -283,30 +278,30 @@ function ActionBlocks() {
       label: "View the Menu",
       blurb: "The full carte, by the season.",
       img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1200&q=80",
-      href: "#menu",
+      href: "/carte",
     },
     {
       tag: "02",
-      label: "Order Delivery",
-      blurb: "House classics, sent home.",
+      label: "Order Pickup",
+      blurb: "House classics, ready when you are.",
       img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
-      href: "#order",
+      href: "/order",
     },
     {
       tag: "03",
-      label: "Gift Cards",
-      blurb: "A house key for someone you love.",
+      label: "Private Events",
+      blurb: "Banquets, buyouts & chef's table.",
       img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
-      href: "#gifts",
+      href: "/events",
     },
   ];
   return (
     <section className="px-6 md:px-12 pb-24 max-w-[1500px] mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border/60 border hairline">
         {items.map((i) => (
-          <a
+          <Link
             key={i.label}
-            href={i.href}
+            to={i.href}
             className="group relative aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-card"
           >
             <img
@@ -325,7 +320,7 @@ function ActionBlocks() {
                 </div>
               </div>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </section>
@@ -344,12 +339,12 @@ function FeaturedDishes() {
             Curated <em className="italic text-primary">Essentials</em>
           </h2>
         </div>
-        <a
-          href="#menu-full"
+        <Link
+          to="/carte"
           className="text-xs uppercase tracking-[0.22em] text-primary hover:gap-3 inline-flex items-center gap-2 transition-all"
         >
           See the full carte <ArrowUpRight size={14} />
-        </a>
+        </Link>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border/60 border hairline">
@@ -535,15 +530,15 @@ function ReserveStrip() {
             the chef's counter, and our seasonal Dinner Club.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#book" className="rounded-full bg-primary text-primary-foreground px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-primary/90">
+            <Link to="/reserve" className="rounded-full bg-primary text-primary-foreground px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-primary/90">
               Book a Table
-            </a>
-            <a href="#order" className="rounded-full border hairline px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-secondary">
+            </Link>
+            <Link to="/order" className="rounded-full border hairline px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-secondary">
               Order Pickup
-            </a>
-            <a href="#events" className="rounded-full border hairline px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-secondary">
+            </Link>
+            <Link to="/events" className="rounded-full border hairline px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-secondary">
               Private Events
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -580,10 +575,10 @@ function SiteFooter() {
         <div>
           <div className="editorial-label !text-cream/70 mb-4">House</div>
           <ul className="space-y-2 text-sm">
-            <li><a href="#menu" className="hover:underline">Menu</a></li>
+            <li><Link to="/carte" className="hover:underline">Menu</Link></li>
             <li><a href="#story" className="hover:underline">Our Story</a></li>
-            <li><a href="#events" className="hover:underline">Private Events</a></li>
-            <li><a href="#gifts" className="hover:underline">Gift Cards</a></li>
+            <li><Link to="/events" className="hover:underline">Private Events</Link></li>
+            <li><Link to="/reserve" className="hover:underline">Reserve</Link></li>
             <li><Link to="/login" className="hover:underline">Staff Sign in</Link></li>
           </ul>
         </div>
