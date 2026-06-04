@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, TrendingUp, TrendingDown } from "lucide-react";
 import { EditorialTitle, Em } from "@/components/editorial-title";
 
-export const Route = createFileRoute("/_app/")({
+export const Route = createFileRoute("/_app/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — Maison" }] }),
   component: Dashboard,
 });
