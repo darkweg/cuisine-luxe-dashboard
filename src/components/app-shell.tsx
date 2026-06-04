@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
 import { ROLE_LABEL, roleCanAccess, useAuth, type Role } from "@/lib/mock-auth";
 
 const NAV: { key: string; label: string; to: string; icon: typeof LayoutDashboard }[] = [
-  { key: "dashboard", label: "Dashboard", to: "/", icon: LayoutDashboard },
+  { key: "dashboard", label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
   { key: "orders", label: "Orders", to: "/orders", icon: ClipboardList },
   { key: "menu", label: "Menu", to: "/menu", icon: UtensilsCrossed },
   { key: "inventory", label: "Inventory", to: "/inventory", icon: Package },
@@ -55,12 +55,12 @@ export function AppShell() {
             >
               <MenuIcon size={18} />
             </button>
-            <Link to="/" className="opacity-80 hover:opacity-100 hidden md:inline">House</Link>
+            <Link to="/dashboard" className="opacity-80 hover:opacity-100 hidden md:inline">House</Link>
             <Link to="/menu" className="opacity-80 hover:opacity-100 hidden md:inline">Menu</Link>
             <Link to="/orders" className="opacity-80 hover:opacity-100 hidden md:inline">Orders</Link>
           </nav>
 
-          <Link to="/" className="text-center">
+          <Link to="/dashboard" className="text-center">
             <div className="font-serif text-2xl tracking-wide">Maison</div>
             <div className="text-[9px] tracking-[0.4em] uppercase opacity-70 -mt-0.5">
               Restaurant
@@ -109,7 +109,7 @@ export function AppShell() {
             <ul>
               {items.map((item) => {
                 const active =
-                  item.to === "/" ? path === "/" : path.startsWith(item.to);
+                  path === item.to || path.startsWith(item.to + "/");
                 return (
                   <li key={item.key}>
                     <Link
