@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.sqlite3-journal
+media/
+staticfiles/
+
+# Environment
+.env
+.env.*
+venv/
+ENV/
+.venv/
+
+# IDEs
+.vscode/
+*.swp
+*.swo
+.idea/
+
+# Node
+cuisine-luxe-dashboard/node_modules/
+
+# Mac
+.DS_Store
