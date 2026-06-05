@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, X, Printer } from "lucide-react";
+import { Plus, X, Printer, Loader2 } from "lucide-react";
 import { EditorialTitle, Em } from "@/components/editorial-title";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/_app/orders")({
   head: () => ({ meta: [{ title: "Orders — Maison" }] }),
@@ -19,15 +21,6 @@ interface Order {
   time: string;
 }
 
-const ORDERS: Order[] = [
-  { id: "#10248", type: "On-site", items: [{ name: "Filet de bœuf", qty: 2, price: 38 }, { name: "Vin rouge", qty: 1, price: 10.5 }], amount: 86.5, status: "Delivered", server: "L. Moreau", time: "20:42" },
-  { id: "#10247", type: "Delivery", items: [{ name: "Risotto truffes", qty: 1, price: 28 }, { name: "Tarte pommes", qty: 1, price: 6 }], amount: 34, status: "In Progress", server: "A. Dubois", time: "20:31" },
-  { id: "#10246", type: "On-site", items: [{ name: "Menu dégustation", qty: 2, price: 65 }, { name: "Eau", qty: 1, price: 4 }, { name: "Café", qty: 2, price: 4.4 }], amount: 142.8, status: "Pending", server: "M. Laurent", time: "20:18" },
-  { id: "#10245", type: "On-site", items: [{ name: "Sole meunière", qty: 1, price: 42 }, { name: "Vin blanc", qty: 1, price: 12 }], amount: 58.2, status: "Delivered", server: "L. Moreau", time: "19:55" },
-  { id: "#10244", type: "Delivery", items: [{ name: "Soupe oignon", qty: 1, price: 12 }], amount: 22, status: "Cancelled", server: "A. Dubois", time: "19:42" },
-  { id: "#10243", type: "On-site", items: [{ name: "Plateau fromages", qty: 1, price: 24 }, { name: "Vin rouge", qty: 2, price: 22 }], amount: 118, status: "Delivered", server: "M. Laurent", time: "19:20" },
-];
-
 const STATUS_TONE: Record<Status, string> = {
   Pending: "bg-amber-100 text-amber-800",
   "In Progress": "bg-blue-100 text-blue-800",
@@ -38,8 +31,9 @@ const STATUS_TONE: Record<Status, string> = {
 function OrdersPage() {
   const [filter, setFilter] = useState<"All" | "On-site" | "Delivery">("All");
   const [active, setActive] = useState<Order | null>(null);
+  const { data: orders = [] } = useQuery({ queryKey: ["orders"], queryFn: api.commandes.list });
 
-  const filtered = ORDERS.filter((o) => filter === "All" || o.type === filter);
+  const filtered = orders.filter((o: any) => filter === "All" || o.type === filter);
 
   return (
     <div className="px-6 md:px-12 py-12 max-w-[1500px] mx-auto">

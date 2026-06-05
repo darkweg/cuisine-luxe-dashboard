@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Clock, ChefHat } from "lucide-react";
+import { Clock, ChefHat, Loader2 } from "lucide-react";
 import { EditorialTitle, Em } from "@/components/editorial-title";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/_app/recipes")({
   head: () => ({ meta: [{ title: "Recipes — Maison" }] }),
@@ -17,57 +19,15 @@ interface Recipe {
   steps: string[];
 }
 
-const RECIPES: Recipe[] = [
-  {
-    name: "Filet de bœuf, sauce bordelaise",
-    category: "Plats",
-    time: "45 min",
-    chef: "Lucien Moreau",
-    ingredients: [
-      { name: "Filet de bœuf", qty: "180 g" },
-      { name: "Échalotes", qty: "2 pièces" },
-      { name: "Vin rouge Bordeaux", qty: "200 ml" },
-      { name: "Beurre fermier", qty: "40 g" },
-      { name: "Fond de veau", qty: "100 ml" },
-    ],
-    steps: [
-      "Saisir le filet à feu vif 2 min de chaque côté.",
-      "Réserver. Suer les échalotes au beurre.",
-      "Déglacer au vin rouge, réduire de moitié.",
-      "Ajouter le fond, monter au beurre.",
-      "Napper et servir aussitôt.",
-    ],
-  },
-  {
-    name: "Risotto aux truffes noires",
-    category: "Plats",
-    time: "35 min",
-    chef: "Amélie Dubois",
-    ingredients: [
-      { name: "Riz Carnaroli", qty: "200 g" },
-      { name: "Bouillon de volaille", qty: "1 L" },
-      { name: "Parmesan", qty: "60 g" },
-      { name: "Truffe noire", qty: "20 g" },
-    ],
-    steps: ["Nacrer le riz.", "Mouiller au bouillon louche par louche.", "Lier au parmesan, râper la truffe."],
-  },
-  {
-    name: "Tarte fine aux pommes",
-    category: "Desserts",
-    time: "1 h",
-    chef: "Inès Garnier",
-    ingredients: [
-      { name: "Pâte feuilletée", qty: "1 disque" },
-      { name: "Pommes Royal Gala", qty: "3 pièces" },
-      { name: "Beurre", qty: "30 g" },
-      { name: "Sucre", qty: "40 g" },
-    ],
-    steps: ["Disposer les pommes finement.", "Cuire 25 min à 200°C.", "Caraméliser au sortir du four."],
-  },
-];
+const FALLBACK: Recipe[] = [{
+  name: "Poulet DG", category: "Plat", time: "2 heures", chef: "Chef",
+  ingredients: [{ name: "Poulet", qty: "0.5 Kg" }, { name: "Plantain", qty: "0.25 Regime" }],
+  steps: ["Prepare ingredients.", "Cook according to recipe.", "Plate and serve."],
+}];
 
 function RecipesPage() {
-  const [active, setActive] = useState(RECIPES[0]);
+  const { data: recipes = FALLBACK } = useQuery({ queryKey: ["recettes"], queryFn: api.recettes.list, placeholderData: FALLBACK });
+  const [active, setActive] = useState<Recipe>(recipes[0]);
 
   return (
     <div className="px-6 md:px-12 py-12 max-w-[1500px] mx-auto">
@@ -79,7 +39,7 @@ function RecipesPage() {
         <aside>
           <div className="editorial-label mb-4">Collection</div>
           <ul className="space-y-1">
-            {RECIPES.map((r) => (
+            {recipes.map((r) => (
               <li key={r.name}>
                 <button
                   onClick={() => setActive(r)}

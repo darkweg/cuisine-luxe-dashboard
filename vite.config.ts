@@ -5,11 +5,34 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      proxy: {
+        "/api": { target: "http://localhost:3001", changeOrigin: true },
+      },
+    },
+  },
+  plugins: [
+    {
+      name: "fix-virtual-module",
+      enforce: "pre",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url === "/@id/virtual:tanstack-start-client-entry") {
+            req.url = "/@id/__x00__virtual:tanstack-start-client-entry";
+          }
+          next();
+        });
+      },
+    },
+  ],
 });

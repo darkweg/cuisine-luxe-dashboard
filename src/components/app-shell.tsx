@@ -31,7 +31,10 @@ export function AppShell() {
   const [open, setOpen] = useState(true);
 
   useEffect(() => {
-    if (!user) navigate({ to: "/login" });
+    if (!user) {
+      const stored = typeof localStorage !== "undefined" && localStorage.getItem("maison.user");
+      if (!stored) navigate({ to: "/login" });
+    }
   }, [user, navigate]);
 
   if (!user) return null;

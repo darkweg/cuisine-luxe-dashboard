@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { ROLE_LABEL, useAuth, type Role } from "@/lib/mock-auth";
+import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Sign in — Maison" }] }),
@@ -10,14 +11,27 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("director@maison.com");
-  const [password, setPassword] = useState("password");
+  const [email, setEmail] = useState("699887766");
+  const [password, setPassword] = useState("699887766");
   const [role, setRole] = useState<Role>("admin");
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    login({ name: nameFromEmail(email), email, role });
-    navigate({ to: "/dashboard" });
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+
+    try {
+      const res = await api.auth.login({ email, password });
+      login({ name: res.user.name, email: res.user.email, role: res.user.role as Role });
+      navigate({ to: "/dashboard", replace: true });
+    } catch (err) {
+      console.error("Login error:", err);
+      setError("Invalid credentials. Use employee phone number.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -51,16 +65,16 @@ function LoginPage() {
       </div>
 
       <div className="flex items-center justify-center p-8 md:p-16">
-        <form onSubmit={submit} className="w-full max-w-sm">
+        <form onSubmit={submit} method="post" action="/login" className="w-full max-w-sm" noValidate>
           <div className="editorial-label mb-4">Member access</div>
           <h2 className="font-serif text-4xl mb-2">
             Sign <em className="italic font-normal text-primary">in</em>
           </h2>
           <p className="text-sm text-muted-foreground mb-10">Use your house credentials to continue.</p>
 
-          <Field label="Email">
+          <Field label="Email / Phone">
             <input
-              type="email"
+              type="text"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-transparent border-0 border-b hairline focus:border-gold focus:outline-none py-2 text-sm"
@@ -76,6 +90,8 @@ function LoginPage() {
               required
             />
           </Field>
+
+          {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
 
           <Field label="Sign in as">
             <select
@@ -98,9 +114,10 @@ function LoginPage() {
 
           <button
             type="submit"
-            className="w-full rounded-full bg-primary text-primary-foreground py-3.5 text-sm uppercase tracking-[0.22em] hover:bg-primary/90 transition-colors"
+            disabled={isSubmitting}
+            className="w-full rounded-full bg-primary text-primary-foreground py-3.5 text-sm uppercase tracking-[0.22em] hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Sign in
+            {isSubmitting ? "Signing in..." : "Sign in"}
           </button>
 
           <div className="mt-8 text-xs text-muted-foreground text-center">
@@ -122,7 +139,3 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function nameFromEmail(email: string) {
-  const u = email.split("@")[0] || "Guest";
-  return u.replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-}

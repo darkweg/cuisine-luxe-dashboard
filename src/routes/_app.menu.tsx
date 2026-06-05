@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Pencil, Trash2, X } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Loader2 } from "lucide-react";
 import { EditorialTitle, Em } from "@/components/editorial-title";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/_app/menu")({
   head: () => ({ meta: [{ title: "Menu — Maison" }] }),
@@ -12,29 +14,19 @@ const CATEGORIES = ["All", "Entrées", "Plats", "Desserts", "Boissons"] as const
 type Category = (typeof CATEGORIES)[number];
 
 interface Dish {
+  id: number;
   name: string;
-  category: Exclude<Category, "All">;
+  category: string;
   price: number;
   img: string;
 }
 
-const DISHES: Dish[] = [
-  { name: "Tartare de bœuf", category: "Entrées", price: 18, img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" },
-  { name: "Soupe à l'oignon", category: "Entrées", price: 12, img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" },
-  { name: "Salade niçoise", category: "Entrées", price: 14, img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" },
-  { name: "Filet de bœuf bordelaise", category: "Plats", price: 38, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" },
-  { name: "Risotto aux truffes", category: "Plats", price: 28, img: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80" },
-  { name: "Sole meunière", category: "Plats", price: 42, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80" },
-  { name: "Tarte fine aux pommes", category: "Desserts", price: 9, img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80" },
-  { name: "Mousse au chocolat", category: "Desserts", price: 8, img: "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=800&q=80" },
-  { name: "Vin rouge — Bordeaux", category: "Boissons", price: 11, img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80" },
-];
-
 function MenuPage() {
   const [cat, setCat] = useState<Category>("All");
   const [open, setOpen] = useState(false);
+  const { data: dishes = [] } = useQuery({ queryKey: ["produits"], queryFn: api.produits.list });
 
-  const filtered = cat === "All" ? DISHES : DISHES.filter((d) => d.category === cat);
+  const filtered = cat === "All" ? dishes : dishes.filter((d: Dish) => d.category === cat);
 
   return (
     <div className="px-6 md:px-12 py-12 max-w-[1500px] mx-auto">

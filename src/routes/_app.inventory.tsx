@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { EditorialTitle, Em } from "@/components/editorial-title";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/_app/inventory")({
   head: () => ({ meta: [{ title: "Inventory — Maison" }] }),
@@ -15,19 +17,9 @@ interface Item {
   updated: string;
 }
 
-const ITEMS: Item[] = [
-  { name: "Bœuf (filet)", stock: 18, threshold: 10, unit: "kg", updated: "Today, 14:20" },
-  { name: "Truffes noires", stock: 0.2, threshold: 0.5, unit: "kg", updated: "Today, 11:00" },
-  { name: "Beurre fermier", stock: 6, threshold: 5, unit: "kg", updated: "Yesterday" },
-  { name: "Farine T55", stock: 28, threshold: 15, unit: "kg", updated: "2 days ago" },
-  { name: "Pommes (Royal Gala)", stock: 4, threshold: 8, unit: "kg", updated: "Today, 09:10" },
-  { name: "Vin rouge — Bordeaux", stock: 42, threshold: 20, unit: "btl", updated: "Today, 08:00" },
-  { name: "Sole entière", stock: 3, threshold: 6, unit: "kg", updated: "Today, 07:45" },
-  { name: "Crème fraîche", stock: 9, threshold: 4, unit: "L", updated: "Today, 10:30" },
-];
-
 function InventoryPage() {
-  const critical = ITEMS.filter((i) => i.stock < i.threshold);
+  const { data: items = [] } = useQuery({ queryKey: ["stock"], queryFn: api.stock.list });
+  const critical = items.filter((i: Item) => i.stock < i.threshold);
 
   return (
     <div className="px-6 md:px-12 py-12 max-w-[1500px] mx-auto">
@@ -53,7 +45,7 @@ function InventoryPage() {
           </tr>
         </thead>
         <tbody>
-          {ITEMS.map((it, i) => {
+          {items.map((it: Item, i: number) => {
             const isCritical = it.stock < it.threshold;
             const pct = Math.min(100, Math.round((it.stock / (it.threshold * 2)) * 100));
             return (
