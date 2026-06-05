@@ -28,7 +28,7 @@ ENV/
 .idea/
 
 # Node
-cuisine-luxe-dashboard/node_modules/
+cuisine-luxe-dashboard/
 
 # Mac
 .DS_Store
